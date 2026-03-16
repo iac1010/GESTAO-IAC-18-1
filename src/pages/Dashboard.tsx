@@ -9,15 +9,8 @@ import {
   BarChart3, Droplets, Zap, ShieldCheck, Gavel, Lock, Megaphone,
   Box, UserCheck, Activity, Maximize2, ScrollText, Sparkles
 } from 'lucide-react';
-import { 
-  demoClients, demoProducts, demoChecklistItems, demoTickets, 
-  demoQuotes, demoReceipts, demoCosts, demoAppointments,
-  demoPayments, demoLegalAgreements, demoConsumptionReadings,
-  demoDigitalFolder, demoNotices, demoPackages, demoVisitors,
-  demoEnergyData, demoAssemblies, demoCriticalEvents, demoScheduledMaintenances
-} from '../demoData';
 import { useState, useEffect, useMemo } from 'react';
-import {
+import { 
   DndContext, 
   closestCenter,
   KeyboardSensor,
@@ -153,7 +146,7 @@ function WeatherTile({ size }: { size?: string }) {
 export default function Dashboard() {
   const { 
     clients, tickets, products, receipts, costs, 
-    appointments, companyLogo, restoreData, theme, 
+    appointments, companyLogo, theme, 
     toggleTheme, scheduledMaintenances, addNotification,
     notifications, supplyItems, payments, notices,
     packages, visitors, criticalEvents, energyData
@@ -934,16 +927,16 @@ export default function Dashboard() {
       )
     },
     {
-      id: 'demo-data',
+      id: 'backup',
       type: 'square',
       component: (
-        <button onClick={() => handleLoadDemoData()} className="w-full h-full bg-gradient-to-br from-[#1e293b] to-[#0f172a] hover:brightness-110 transition-all p-4 flex flex-col justify-between  group relative overflow-hidden border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] active:scale-95 text-left">
+        <Link to="/backup" className="w-full h-full bg-gradient-to-br from-[#1e293b] to-[#0f172a] hover:brightness-110 transition-all p-4 flex flex-col justify-between  group relative overflow-hidden border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] active:scale-95 text-left">
           <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/20 pointer-events-none" />
           <div className="flex justify-center items-center h-full relative z-10">
             <Database className="w-12 h-12 text-white drop-shadow-lg group-hover:scale-110 transition-transform duration-500" />
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-wider relative z-10 drop-shadow-md">Demo Data</span>
-        </button>
+          <span className="text-[10px] font-bold uppercase tracking-wider relative z-10 drop-shadow-md">Backup & Dados</span>
+        </Link>
       )
     },
     {
@@ -991,32 +984,6 @@ export default function Dashboard() {
     saldo, nextAppointment, notices.length, packages.length, 
     visitors.length, criticalEvents, energyData.length
   ]);
-
-  const handleLoadDemoData = () => {
-    if (window.confirm('Isso irá substituir seus dados atuais por dados de demonstração. Deseja continuar?')) {
-      restoreData({
-        clients: demoClients,
-        products: demoProducts,
-        checklistItems: demoChecklistItems,
-        tickets: demoTickets,
-        quotes: demoQuotes,
-        receipts: demoReceipts,
-        costs: demoCosts,
-        appointments: demoAppointments,
-        payments: demoPayments,
-        legalAgreements: demoLegalAgreements,
-        consumptionReadings: demoConsumptionReadings,
-        digitalFolder: demoDigitalFolder,
-        notices: demoNotices,
-        packages: demoPackages,
-        visitors: demoVisitors,
-        energyData: demoEnergyData,
-        assemblies: demoAssemblies,
-        criticalEvents: demoCriticalEvents,
-        scheduledMaintenances: demoScheduledMaintenances
-      });
-    }
-  };
 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;

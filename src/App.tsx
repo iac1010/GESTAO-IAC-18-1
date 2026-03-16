@@ -33,6 +33,7 @@ import CriticalMonitoring from './pages/CriticalMonitoring';
 import EnergyMonitoring from './pages/EnergyMonitoring';
 import Presentation from './pages/Presentation';
 import DocumentFactory from './pages/DocumentFactory';
+import Backup from './pages/Backup';
 
 function SupabaseStatus() {
   const [status, setStatus] = useState<'checking' | 'connected' | 'error' | 'missing_env'>('checking');
@@ -250,6 +251,7 @@ export default function App() {
           <Route path="/weather" element={<Weather />} />
           <Route path="/presentation" element={<Presentation />} />
           <Route path="/document-factory" element={<DocumentFactory />} />
+          <Route path="/backup" element={<Backup />} />
         </Routes>
       </Layout>
     </HashRouter>
